@@ -2,6 +2,12 @@
 Version history
 ===============
 
+0.2.11 (2025-04-11)
+==================
+
+- Don not use base instances to run LPCI jobs,
+  because we can't set raw.apparmor config on base instance
+
 0.2.10 (2025-04-11)
 ==================
 

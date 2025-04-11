@@ -340,7 +340,7 @@ class LXDProvider(Provider):
                 auto_clean=True,
                 auto_create_project=True,
                 map_user_uid=True,
-                use_base_instance=True,
+                use_base_instance=False,
                 project=self.lxd_project,
                 remote=self.lxd_remote,
                 lxc=self.lxc,
