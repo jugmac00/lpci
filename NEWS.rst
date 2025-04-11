@@ -2,6 +2,12 @@
 Version history
 ===============
 
+0.2.10 (2025-04-11)
+==================
+
+- Set raw.apparmor config on LPCI builds because Noble builds
+  were failing on Focal host due to permission issues.
+
 0.2.9 (2024-06-19)
 ==================
 

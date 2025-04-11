@@ -551,6 +551,10 @@ def _run_job(
         gpu_nvidia=gpu_nvidia,
         root=root,
     ) as instance:
+        # XXX tushar5526 2025-04-11: relax apparmor permissions to allow
+        # noble builds on focal host. This workaround can be removed once
+        # we have migrated our builders to Noble
+        instance.config_set("raw.apparmor", "mount,")
         snaps = list(itertools.chain(*pm.hook.lpci_install_snaps()))
         for snap in snaps:
             emit.progress(
