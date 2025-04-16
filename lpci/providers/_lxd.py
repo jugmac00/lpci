@@ -321,6 +321,10 @@ class LXDProvider(Provider):
         if gpu_nvidia:
             profile["config"]["nvidia.runtime"] = "true"
             profile["devices"]["gpu"] = {"type": "gpu"}
+            # XXX tushar5526 2025-04-11: relax apparmor permissions to allow
+            # noble builds on focal host. This workaround can be removed once
+            # we have migrated our builders to Noble
+            profile["config"]["security.nesting"] = "true"
         else:
             profile["config"].pop("nvidia.runtime", None)
             profile["devices"].pop("gpu", None)
@@ -340,7 +344,7 @@ class LXDProvider(Provider):
                 auto_clean=True,
                 auto_create_project=True,
                 map_user_uid=True,
-                use_base_instance=False,
+                use_base_instance=True,
                 project=self.lxd_project,
                 remote=self.lxd_remote,
                 lxc=self.lxc,

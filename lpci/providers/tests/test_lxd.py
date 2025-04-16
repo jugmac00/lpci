@@ -460,7 +460,7 @@ class TestLXDProvider(TestCase):
                         auto_clean=True,
                         auto_create_project=True,
                         map_user_uid=True,
-                        use_base_instance=False,
+                        use_base_instance=True,
                         project="test-project",
                         remote="test-remote",
                         lxc=mock_lxc,
@@ -579,7 +579,7 @@ class TestLXDProvider(TestCase):
                         auto_clean=True,
                         auto_create_project=True,
                         map_user_uid=True,
-                        use_base_instance=False,
+                        use_base_instance=True,
                         project="test-project",
                         remote="test-remote",
                         lxc=mock_lxc,
@@ -933,7 +933,7 @@ class TestLXDProvider(TestCase):
             mock_lxc.profile_edit.assert_called_once_with(
                 profile="default",
                 config={
-                    "config": {"nvidia.runtime": "true"},
+                    "config": {"nvidia.runtime": "true", "security.nesting": "true"},
                     "devices": {"gpu": {"type": "gpu"}},
                 },
                 project="test-project",
