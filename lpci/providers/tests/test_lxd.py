@@ -933,7 +933,10 @@ class TestLXDProvider(TestCase):
             mock_lxc.profile_edit.assert_called_once_with(
                 profile="default",
                 config={
-                    "config": {"nvidia.runtime": "true", "security.nesting": "true"},
+                    "config": {
+                        "nvidia.runtime": "true",
+                        "security.nesting": "true",
+                    },
                     "devices": {"gpu": {"type": "gpu"}},
                 },
                 project="test-project",

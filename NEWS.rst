@@ -3,20 +3,20 @@ Version history
 ===============
 
 0.2.12 (2025-04-16)
-==================
+===================
 
 - Reverts changes in 0.2.11 and 0.2.10
 - Use "security.nesting=true" for GPU LPCI builds to workaround LPCI Noble failures
-  when running on a focal host due to apparmor permission issues. 
+  when running on a focal host due to apparmor permission issues.
 
 0.2.11 (2025-04-11)
-==================
+===================
 
 - Do not use base instances to run LPCI jobs,
   because we can't set raw.apparmor config on base instance
 
 0.2.10 (2025-04-11)
-==================
+===================
 
 - Set raw.apparmor config on LPCI builds because Noble builds
   were failing on Focal host due to permission issues.
