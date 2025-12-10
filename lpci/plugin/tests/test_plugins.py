@@ -68,7 +68,7 @@ class TestPlugins(CommandBaseTestCase):
                         "apt",
                         "install",
                         "-y",
-                        "python3-pip",
+                        "python3-venv",
                         "nginx",
                         "apache2",
                     ],
@@ -83,7 +83,9 @@ class TestPlugins(CommandBaseTestCase):
                         "--noprofile",
                         "--norc",
                         "-ec",
-                        "python3 -m pip install tox==3.24.5; tox",
+                        "python3 -m venv /tmp/lpci-tox-venv && "
+                        "/tmp/lpci-tox-venv/bin/pip install tox==3.24.5 && "
+                        "/tmp/lpci-tox-venv/bin/tox",
                     ],
                     cwd=PosixPath("/build/lpci/project"),
                     env={"TOX_TESTENV_PASSENV": "http_proxy https_proxy"},
@@ -167,7 +169,7 @@ class TestPlugins(CommandBaseTestCase):
                         "apt",
                         "install",
                         "-y",
-                        "python3-pip",
+                        "python3-venv",
                         "nginx",
                         "apache2",
                     ],
@@ -227,7 +229,6 @@ class TestPlugins(CommandBaseTestCase):
                         "apt",
                         "install",
                         "-y",
-                        "python3-pip",
                         "python3-venv",
                     ],
                     cwd=PosixPath("/build/lpci/project"),
@@ -241,7 +242,9 @@ class TestPlugins(CommandBaseTestCase):
                         "--noprofile",
                         "--norc",
                         "-ec",
-                        "python3 -m pip install build==0.7.0; python3 -m build",  # noqa: E501
+                        "python3 -m venv /tmp/lpci-build-venv && "
+                        "/tmp/lpci-build-venv/bin/pip install build==0.7.0 && "
+                        "/tmp/lpci-build-venv/bin/python -m build",
                     ],
                     cwd=PosixPath("/build/lpci/project"),
                     env={},

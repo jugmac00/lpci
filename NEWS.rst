@@ -2,6 +2,13 @@
 Version history
 ===============
 
+0.2.13 (unreleased)
+===================
+
+- Fix tox and pyproject-build plugins to work on Ubuntu Noble (24.04) and
+  later by using virtual environments instead of installing directly to the
+  system Python, avoiding PEP 668 externally-managed-environment errors.
+
 0.2.12 (2025-04-16)
 ===================
 
