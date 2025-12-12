@@ -2,7 +2,7 @@
 Version history
 ===============
 
-0.2.13 (unreleased)
+0.2.13 (2025-12-12)
 ===================
 
 - Fix tox and pyproject-build plugins to work on Ubuntu Noble (24.04) and
