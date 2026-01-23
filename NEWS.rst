@@ -2,6 +2,12 @@
 Version history
 ===============
 
+0.2.14 (2026-01-23)
+===================
+
+- Update Snap to use core22. This also means that lpci as a Snap now runs on
+  Python 3.10.
+
 0.2.13 (2025-12-12)
 ===================
 

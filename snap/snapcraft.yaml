@@ -2,7 +2,7 @@
 # GNU General Public License version 3 (see the file LICENSE).
 
 name: lpci
-base: core20
+base: core22
 summary: Runner for Launchpad CI jobs
 license: GPL-3.0
 description: |
@@ -36,9 +36,9 @@ parts:
       - python3-dev
     stage-packages:
       - libpython3-stdlib
-      - libpython3.8-minimal
-      - libpython3.8-stdlib
-      - python3.8-minimal
+      - libpython3.10-minimal
+      - libpython3.10-stdlib
+      - python3.10-minimal
       - python3-distutils
       - python3-minimal
       - python3-pkg-resources
@@ -49,13 +49,13 @@ parts:
       - python3-dev
     override-build: |
       snapcraftctl build
-      install -D -m 0755 $SNAPCRAFT_PROJECT_DIR/snap/local/sitecustomize.py $SNAPCRAFT_PART_INSTALL/usr/lib/python3.8/sitecustomize.py
+      install -D -m 0755 $SNAPCRAFT_PROJECT_DIR/snap/local/sitecustomize.py $SNAPCRAFT_PART_INSTALL/usr/lib/python3.10/sitecustomize.py
 
   lpci:
     after: [python3]
     source: .
     plugin: python
-    requirements:
+    python-requirements:
       - requirements.txt
     build-packages:
       - cargo
@@ -70,8 +70,8 @@ parts:
     # so then 'pip install PyYAML' gets cross.
     python-packages: [wheel]
     build-environment:
-      - LDFLAGS: -L/usr/lib/python3.8
-      - CPPFLAGS: -I/usr/include/python3.8
+      - LDFLAGS: -L/usr/lib/python3.10
+      - CPPFLAGS: -I/usr/include/python3.10
     override-pull: |
       # do the usual pull stuff
       snapcraftctl pull
@@ -80,7 +80,7 @@ parts:
     override-build: |
       snapcraftctl build
       # python3 fixup symlink (snapcraft bug)
-      ln -sf ../usr/bin/python3.8 $SNAPCRAFT_PART_INSTALL/bin/python3
+      ln -sf ../usr/bin/python3.10 $SNAPCRAFT_PART_INSTALL/bin/python3
     organize:
       # move things around so they're tidier
       usr/lib/git-core: git/git-core
