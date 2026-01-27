@@ -32,6 +32,7 @@ parts:
   # Classic core20 snaps require staged python.
   python3:
     plugin: nil
+    build-attributes: [enable-patchelf]
     build-packages:
       - python3-dev
     stage-packages:
@@ -55,6 +56,7 @@ parts:
     after: [python3]
     source: .
     plugin: python
+    build-attributes: [enable-patchelf]
     python-requirements:
       - requirements.txt
     build-packages:
@@ -86,7 +88,7 @@ parts:
       usr/lib/git-core: git/git-core
       usr/share/git-core/templates: git/templates
       usr/bin/git: bin/git
-      lib/python3.8/site-packages: lib/
+      lib/python3.10/site-packages: lib/
 
 hooks:
   configure:
