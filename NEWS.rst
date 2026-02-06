@@ -2,6 +2,12 @@
 Version history
 ===============
 
+0.2.15 (unreleased)
+===================
+
+- Run `lpci`'s own CI checks on jammy now that the `lpci` snap uses the
+  `core22` base.
+
 0.2.14 (2026-01-23)
 ===================
 
