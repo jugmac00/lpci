@@ -73,7 +73,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         argv = sys.argv[1:]
 
     debug_shell = False
-    emit.init(EmitterMode.BRIEF, "lpci", f"Starting {lpci_version}")
+    emit.init(
+        EmitterMode.BRIEF,
+        "lpci",
+        f"Starting {lpci_version} (verbosity={EmitterMode.BRIEF.name})",
+    )
     command_groups = [
         CommandGroup("Basic", _basic_commands),
         CommandGroup("Launchpad", _launchpad_commands),

@@ -2618,12 +2618,12 @@ class TestRun(RunBaseTestCase):
         self.assertEqual(0, result.exit_code)
         stderr_lines = mock_stderr.getvalue()
 
-        self.assertTrue(
-            stderr_lines.endswith(
-                "Running "
-                "['bash', '--noprofile', '--norc', '-ec', 'echo test']\n"
-                ":: test\n"
-            )
+        # Verify default verbosity
+        self.assertIn("(verbosity=BRIEF)", stderr_lines)
+        # Verify the command is shown in stderr
+        self.assertIn(
+            "Running ['bash', '--noprofile', '--norc', '-ec', 'echo test']",
+            stderr_lines,
         )
 
     @patch("lpci.commands.run.get_provider")

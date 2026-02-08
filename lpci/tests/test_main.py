@@ -22,7 +22,9 @@ class TestMain(TestCase):
 
         self.assertEqual(0, ret)
         mock_emit.init.assert_called_once_with(
-            EmitterMode.BRIEF, "lpci", f"Starting {lpci_version}"
+            EmitterMode.BRIEF,
+            "lpci",
+            f"Starting {lpci_version} (verbosity=BRIEF)",
         )
         mock_emit.message.assert_called_once_with(lpci_version)
         mock_emit.ended_ok.assert_called_once_with()
