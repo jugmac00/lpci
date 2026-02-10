@@ -10,7 +10,7 @@ description: |
   most people will use it via Launchpad.  Create a `.launchpad.yaml` file
   describing the builds and tests you want to run, and Launchpad will run them
   for you.
-adopt-info: lpci  # look for 'snapcraftctl set-*' in the lpci part
+adopt-info: lpci  # look for 'craftctl set *' in the lpci part
 compression: lzo
 
 apps:
@@ -49,7 +49,7 @@ parts:
       - python3-wheel
       - python3-dev
     override-build: |
-      snapcraftctl build
+      craftctl default
       install -D -m 0755 $SNAPCRAFT_PROJECT_DIR/snap/local/sitecustomize.py $SNAPCRAFT_PART_INSTALL/usr/lib/python3.10/sitecustomize.py
 
   lpci:
@@ -76,9 +76,9 @@ parts:
       - CPPFLAGS: -I/usr/include/python3.10
     override-pull: |
       # do the usual pull stuff
-      snapcraftctl pull
+      craftctl default
       # set the version
-      snapcraftctl set-version "$( sed -n '/^version = /s///p' $SNAPCRAFT_PROJECT_DIR/setup.cfg )"
+      craftctl set version="$( sed -n '/^version = /s///p' $SNAPCRAFT_PROJECT_DIR/setup.cfg )"
     organize:
       # move things around so they're tidier
       usr/lib/git-core: git/git-core
