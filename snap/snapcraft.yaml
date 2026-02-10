@@ -29,7 +29,7 @@ grade: stable
 confinement: classic
 
 parts:
-  # Classic core20 snaps require staged python.
+  # Classic snaps require staged python.
   python3:
     plugin: nil
     build-attributes: [enable-patchelf]
