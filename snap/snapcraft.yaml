@@ -79,10 +79,6 @@ parts:
       snapcraftctl pull
       # set the version
       snapcraftctl set-version "$( sed -n '/^version = /s///p' $SNAPCRAFT_PROJECT_DIR/setup.cfg )"
-    override-build: |
-      snapcraftctl build
-      # python3 fixup symlink (snapcraft bug)
-      ln -sf ../usr/bin/python3.10 $SNAPCRAFT_PART_INSTALL/bin/python3
     organize:
       # move things around so they're tidier
       usr/lib/git-core: git/git-core
