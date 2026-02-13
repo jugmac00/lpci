@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar, Dict, List, Optional, cast
 
 import pydantic
-from pydantic import StrictStr
+from pydantic import ConfigDict, StrictStr
 
 from lpci.plugin import hookimpl
 from lpci.plugins import register
@@ -28,13 +28,15 @@ if TYPE_CHECKING:
 
 
 class BaseConfig(
-    pydantic.BaseModel,
-    extra=pydantic.Extra.forbid,
-    allow_mutation=False,
-    alias_generator=lambda s: s.replace("_", "-"),
-    underscore_attrs_are_private=True,
+    pydantic.BaseModel
 ):
     """Base config for plugin models."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+        alias_generator=lambda s: s.replace("_", "-"),
+    )
 
 
 class BasePlugin:
@@ -138,12 +140,15 @@ class MiniCondaPlugin(BasePlugin):
                     python -m build .
     """
 
+    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(BaseConfig):
-        conda_packages: Optional[List[StrictStr]]
-        conda_python: Optional[StrictStr]
-        conda_channels: Optional[List[StrictStr]]
+        conda_packages: Optional[List[StrictStr]] = None
+        conda_python: Optional[StrictStr] = None
+        conda_channels: Optional[List[StrictStr]] = None
 
-        @pydantic.validator("conda_python", pre=True)
+        @pydantic.field_validator("conda_python", mode="before")
+        @classmethod
         def validate_conda_python(cls, v: str | float | int) -> str:
             return str(v)
 
@@ -254,12 +259,14 @@ class CondaBuildPlugin(MiniCondaPlugin):
                     python -m build .
     """
 
+    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(MiniCondaPlugin.Config):
-        build_target: Optional[StrictStr]
-        conda_channels: Optional[List[StrictStr]]
-        conda_packages: Optional[List[StrictStr]]
-        conda_python: Optional[StrictStr]
-        recipe_folder: Optional[StrictStr]
+        build_target: Optional[StrictStr] = None
+        conda_channels: Optional[List[StrictStr]] = None
+        conda_packages: Optional[List[StrictStr]] = None
+        conda_python: Optional[StrictStr] = None
+        recipe_folder: Optional[StrictStr] = None
 
     DEFAULT_CONDA_PACKAGES = ("conda-build",)
     DEFAULT_RECIPE_FOLDER = "./info"
@@ -433,6 +440,8 @@ class GolangPlugin(BasePlugin):
     `package-repositories`.
     """
 
+    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(BaseConfig):
         golang_version: StrictStr
 

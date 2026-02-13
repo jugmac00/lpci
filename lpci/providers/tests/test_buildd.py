@@ -22,9 +22,10 @@ class TestLPCIBuilddBaseConfiguration(TestCase):
             "18.04": BuilddBaseAlias.BIONIC.value,
             "20.04": BuilddBaseAlias.FOCAL.value,
             "22.04": BuilddBaseAlias.JAMMY.value,
-            "23.10": BuilddBaseAlias.MANTIC.value,
             "24.04": BuilddBaseAlias.NOBLE.value,
-            "24.10": BuilddBaseAlias.ORACULAR.value,
+            "25.04": BuilddBaseAlias.PLUCKY.value,
+            "25.10": BuilddBaseAlias.QUESTING.value,
+            "26.04": BuilddBaseAlias.RESOLUTE.value,
             "devel": BuilddBaseAlias.DEVEL.value,
         }
         for k, v in alias_mapping.items():

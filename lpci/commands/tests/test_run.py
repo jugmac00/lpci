@@ -2025,6 +2025,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -2050,6 +2051,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -2126,6 +2128,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -2151,6 +2154,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -2265,6 +2269,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -2290,6 +2295,7 @@ class TestRun(RunBaseTestCase):
                     ],
                     check=True,
                     capture_output=True,
+                    text=True,
                     timeout=TIMEOUT_CURL,
                 ),
                 call(
@@ -3196,7 +3202,7 @@ class TestRun(RunBaseTestCase):
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             repo via cli
-            deb https://repo-via-configuration focal main universe
+            deb https://repo-via-configuration/ focal main universe
             """  # noqa: E501
             ),
             file_contents,
@@ -4603,7 +4609,7 @@ class TestRunOne(RunBaseTestCase):
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             repo via cli
-            deb https://repo-via-configuration focal main universe
+            deb https://repo-via-configuration/ focal main universe
             """  # noqa: E501
             ),
             file_contents,

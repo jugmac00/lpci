@@ -293,8 +293,11 @@ class LXDProvider(Provider):
             architecture=architecture,
         )
         environment = self.get_command_environment()
+        base_configuration = LPCIBuilddBaseConfiguration(
+            alias=alias, environment=environment, hostname=instance_name
+        )
         try:
-            image_remote = lxd.get_remote_image(alias.value)
+            image_remote = lxd.get_remote_image(base_configuration)
         except lxd.LXDError as error:
             raise CommandError(str(error)) from error
         # XXX 2023-03-10 jugmac00: The following line is not explicitly covered
@@ -302,9 +305,6 @@ class LXDProvider(Provider):
         # `mock_lxd.get_remote_image` and then assert on `add_remote` being
         # called.
         image_remote.add_remote(lxc=self.lxc)
-        base_configuration = LPCIBuilddBaseConfiguration(
-            alias=alias, environment=environment, hostname=instance_name
-        )
 
         if self.lxd_project not in self.lxc.project_list(self.lxd_remote):
             self.lxc.project_create(

@@ -10,7 +10,7 @@ from unittest.mock import ANY, Mock, call, patch
 
 from craft_providers.lxd import launch
 from fixtures import TempDir
-from pydantic import StrictStr, ValidationError, validator
+from pydantic import field_validator, StrictStr, ValidationError
 
 import lpci.config
 from lpci.commands.tests import CommandBaseTestCase
@@ -303,11 +303,14 @@ class TestPlugins(CommandBaseTestCase):
 
         @register(name="fake-plugin")
         class FakePlugin(BasePlugin):
+            # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
+            # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
             class Config(BaseConfig):
-                series: Optional[List[StrictStr]]
-                python_version: Optional[StrictStr]
+                series: Optional[List[StrictStr]] = None
+                python_version: Optional[StrictStr] = None
 
-                @validator("python_version", pre=True)
+                @field_validator("python_version", mode="before")
+                @classmethod
                 def validate_python_version(
                     cls, v: Union[str, float, int]
                 ) -> str:
@@ -1131,7 +1134,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual(1, result.exit_code)
 
         [error] = result.errors
-        self.assertIn("str type expected", str(error))
+        self.assertIn("Input should be a valid string", str(error))
 
     def test_load_golang_plugin_configuration_with_invalid_version(self):
         config = dedent(

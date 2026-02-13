@@ -18,9 +18,8 @@ SERIES_TO_BUILDD_IMAGE_ALIAS = {
     "bionic": bases.BuilddBaseAlias.BIONIC,
     "focal": bases.BuilddBaseAlias.FOCAL,
     "jammy": bases.BuilddBaseAlias.JAMMY,
-    "mantic": bases.BuilddBaseAlias.MANTIC,
     "noble": bases.BuilddBaseAlias.NOBLE,
-    "oracular": bases.BuilddBaseAlias.ORACULAR,
+    "plucky": bases.BuilddBaseAlias.PLUCKY,
     "devel": bases.BuilddBaseAlias.DEVEL,
 }
 

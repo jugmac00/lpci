@@ -155,7 +155,7 @@ class TestConfig(TestCase):
             )
         )
         self.assertRaisesRegex(
-            ValidationError, r"string does not match regex", Config.load, path
+            ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_bad_series_name(self):
@@ -174,7 +174,7 @@ class TestConfig(TestCase):
             )
         )
         self.assertRaisesRegex(
-            ValidationError, r"string does not match regex", Config.load, path
+            ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_bad_architecture_name(self):
@@ -193,7 +193,7 @@ class TestConfig(TestCase):
             )
         )
         self.assertRaisesRegex(
-            ValidationError, r"string does not match regex", Config.load, path
+            ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_expands_matrix(self):
@@ -496,11 +496,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.focal],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/jammy-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/jammy-golang-backport",
                     ),
                 ),
                 PackageRepository(
@@ -510,11 +505,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.focal],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/jammy-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/jammy-golang-backport",
                     ),
                     trusted=False,
                 ),
@@ -577,11 +567,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.bionic],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/bionic-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/bionic-golang-backport",
                     ),
                 ),
                 PackageRepository(
@@ -591,11 +576,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.focal],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/focal-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/focal-golang-backport",
                     ),
                 ),
                 PackageRepository(
@@ -605,11 +585,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.jammy],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/jammy-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/jammy-golang-backport",
                     ),
                 ),
                 PackageRepository(
@@ -619,11 +594,6 @@ class TestConfig(TestCase):
                     suites=[PackageSuite.noble],
                     url=AnyHttpUrl(
                         "https://canonical.example.org/artifactory/noble-golang-backport",  # noqa: E501
-                        scheme="https",
-                        host="canonical.example.org",
-                        tld="org",
-                        host_type="domain",
-                        path="/artifactory/noble-golang-backport",
                     ),
                 ),
             ],

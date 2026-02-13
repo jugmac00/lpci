@@ -5,11 +5,11 @@ import re
 from datetime import timedelta
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Tuple, Type, Union
+from typing import Annotated, Any, Dict, Iterator, List, Optional, Tuple, Type, Union
 
 import pydantic
 from craft_cli import emit
-from pydantic import AnyHttpUrl, StrictStr, root_validator, validator
+from pydantic import ConfigDict, StringConstraints, field_validator, model_validator, AnyHttpUrl, StrictStr, validator, constr
 
 from lpci.errors import ConfigurationError
 from lpci.plugins import PLUGINS
@@ -18,25 +18,29 @@ from lpci.utils import load_yaml
 
 LAUNCHPAD_PPA_BASE_URL = "https://ppa.launchpadcontent.net"
 
+"""A string with constrained syntax used as a short identifier.
 
-class _Identifier(pydantic.ConstrainedStr):
-    """A string with constrained syntax used as a short identifier.
 
-    Compare `lp.app.validators.name` in Launchpad, though we also permit
-    underscores here.
-    """
+Compare `lp.app.validators.name` in Launchpad, though we also permit
 
-    strict = True
-    regex = re.compile(r"^[a-z0-9][a-z0-9\+\._\-]+$")
+underscores here.
+
+""" 
+_Identifier = Annotated[
+    StrictStr, 
+    StringConstraints(pattern=r"^[a-z0-9][a-z0-9\+\._\-]+$")
+]
 
 
 class ModelConfigDefaults(
-    pydantic.BaseModel,
-    extra=pydantic.Extra.forbid,
-    alias_generator=lambda s: s.replace("_", "-"),
-    underscore_attrs_are_private=True,
+    pydantic.BaseModel
 ):
     """Define lpci's model defaults."""
+    model_config = ConfigDict(
+        extra="forbid",
+        alias_generator=lambda s: s.replace("_", "-"),
+        # In pydantic v2, underscore_attrs_are_private is default behavior
+    )
 
 
 class OutputDistributeEnum(Enum):
@@ -56,7 +60,8 @@ class Output(ModelConfigDefaults):
     dynamic_properties: Optional[Path] = None
     expires: Optional[timedelta] = None
 
-    @pydantic.validator("expires")
+    @field_validator("expires")
+    @classmethod
     def validate_expires(cls, v: timedelta) -> timedelta:
         if v < timedelta(0):
             raise ValueError("non-negative duration expected")
@@ -76,13 +81,13 @@ def _validate_plugin_config(
     job_fields: List[str],
 ) -> Dict[StrictStr, Any]:
     plugin_config = {}
-    for k in plugin.Config.schema()["properties"].keys():
+    for k in plugin.Config.model_json_schema()["properties"].keys():
         # configuration key belongs to the plugin
         if k in values and k not in job_fields:
             # TODO: should some error be raised if a plugin tries consuming
             # a job configuration key?
             plugin_config[k] = values.pop(k)
-    values["plugin-config"] = plugin.Config.parse_obj(plugin_config)
+    values["plugin-config"] = plugin.Config.model_validate(plugin_config)
     return values
 
 
@@ -124,16 +129,12 @@ class PackageSuite(str, Enum):
     noble = "noble"  # 24.04
 
 
-class PPAShortFormURL(pydantic.ConstrainedStr):
-    """A string with a constrained syntax to match a PPA short form URL."""
-
-    strict = True
-    # Support the two-segment form: OWNER/ARCHIVE (e.g. `launchpad/ppa`)
-    # and the three-segment form: OWNER/DISTRIBUTION/ARCHIVE
-    # (e.g. `launchpad/debian/ppa`).
-    regex = re.compile(
-        r"^[a-z0-9][a-z0-9\+\._\-]+(/[a-z0-9][a-z0-9\+\._\-]+){1,2}$"
-    )
+# We use StrictStr to replicate 'strict = True', ensuring Pydantic 
+# doesn't try to coerce other types (like numbers) into this string.
+PPAShortFormURL = Annotated[
+    StrictStr, 
+    StringConstraints(pattern=r"^[a-z0-9][a-z0-9\+\._\-]+(/[a-z0-9][a-z0-9\+\._\-]+){1,2}$")
+]
 
 
 def get_ppa_url_parts(ppa_url: PPAShortFormURL) -> Tuple[str, str, str]:
@@ -161,7 +162,8 @@ class PackageRepository(ModelConfigDefaults):
     url: Optional[AnyHttpUrl] = None
     trusted: Optional[bool] = False
 
-    @root_validator(pre=True)
+    @model_validator(mode="before")
+    @classmethod
     def validate_multiple_fields(
         cls, values: Dict[str, Any]
     ) -> Dict[str, Any]:
@@ -198,6 +200,8 @@ class PackageRepository(ModelConfigDefaults):
             return ["main"]
         return v
 
+    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
     @validator("url", pre=True, always=True)
     def infer_url_if_ppa_is_set(
         cls, v: AnyHttpUrl, values: Dict[str, Any]
@@ -212,6 +216,8 @@ class PackageRepository(ModelConfigDefaults):
             )
         return v
 
+    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
     @validator("formats", pre=True, always=True)
     def set_formats_default_value(
         cls, v: List[PackageFormat]
@@ -220,7 +226,8 @@ class PackageRepository(ModelConfigDefaults):
             v = [PackageFormat.deb]
         return v
 
-    @validator("trusted")
+    @field_validator("trusted")
+    @classmethod
     def convert_trusted(cls, v: bool) -> str:
         # trusted is True or False, but we need `yes` or `no`
         return v and "yes" or "no"
@@ -248,7 +255,8 @@ class Snap(ModelConfigDefaults):
     channel: Optional[StrictStr] = "latest/stable"
     classic: Optional[bool] = False
 
-    @validator("channel")
+    @field_validator("channel")
+    @classmethod
     def prevent_channel_none(cls, v: StrictStr) -> Any:
         if v is None:
             raise ValueError(
@@ -257,7 +265,8 @@ class Snap(ModelConfigDefaults):
             )
         return v
 
-    @validator("classic")
+    @field_validator("classic")
+    @classmethod
     def prevent_classic_none(cls, v: bool) -> Any:
         if v is None:
             raise ValueError(
@@ -274,23 +283,24 @@ class Job(ModelConfigDefaults):
     # XXX jugmac00 2012-12-17: working with Job's attributes could be
     # simplified if they would not be optional, but rather return e.g.
     # an empty list
-
+    model_config = ConfigDict(coerce_numbers_to_str=True)
     series: _Identifier
     architectures: List[_Identifier]
-    run_before: Optional[StrictStr]
-    run: Optional[StrictStr]
-    run_after: Optional[StrictStr]
-    environment: Optional[Dict[str, Optional[str]]]
-    output: Optional[Output]
-    input: Optional[Input]
-    snaps: Optional[List[Snap]]
-    packages: Optional[List[StrictStr]]
+    run_before: Optional[StrictStr] = None
+    run: Optional[StrictStr] = None
+    run_after: Optional[StrictStr] = None
+    environment: Optional[Dict[str, Optional[str]]] = None
+    output: Optional[Output] = None
+    input: Optional[Input] = None
+    snaps: Optional[List[Snap]] = None
+    packages: Optional[List[StrictStr]] = None
     package_repositories: List[PackageRepository] = []
-    plugin: Optional[StrictStr]
-    plugin_config: Optional[BaseConfig]
+    plugin: Optional[StrictStr] = None
+    plugin_config: Optional[BaseConfig] = None
     root: Optional[bool] = True
 
-    @pydantic.validator("architectures", pre=True)
+    @field_validator("architectures", mode="before")
+    @classmethod
     def validate_architectures(
         cls, v: Union[_Identifier, List[_Identifier]]
     ) -> List[_Identifier]:
@@ -298,7 +308,8 @@ class Job(ModelConfigDefaults):
             v = [v]
         return v
 
-    @pydantic.validator("root", pre=True)
+    @field_validator("root", mode="before")
+    @classmethod
     def validate_root(cls, v: Any) -> Any:
         if type(v) is not bool or v is None:
             raise ValueError(
@@ -308,7 +319,8 @@ class Job(ModelConfigDefaults):
             )
         return v
 
-    @pydantic.validator("snaps", pre=True)
+    @field_validator("snaps", mode="before")
+    @classmethod
     def validate_snaps(cls, v: List[Any]) -> Any:
         clean_values = []
         for value in v:
@@ -348,9 +360,10 @@ class Job(ModelConfigDefaults):
                 )
         return clean_values
 
-    @pydantic.validator("package_repositories")
+    @field_validator("package_repositories")
+    @classmethod
     def validate_package_repositories(
-        cls, v: List[PackageRepository], values: Dict[StrictStr, Any]
+        cls, v: List[PackageRepository], values: pydantic.ValidationInfo
     ) -> List[PackageRepository]:
         package_repositories = None
         for index, package_repository in enumerate(v):
@@ -358,11 +371,12 @@ class Job(ModelConfigDefaults):
                 if not package_repositories:
                     package_repositories = v.copy()
                 package_repositories[index].suites = [
-                    PackageSuite[values["series"]]
+                    PackageSuite[values.data["series"]]
                 ]
         return package_repositories or v
 
-    @pydantic.root_validator(pre=True)
+    @model_validator(mode="before")
+    @classmethod
     def move_plugin_config_settings(
         cls, values: Dict[StrictStr, Any]
     ) -> Dict[StrictStr, Any]:
@@ -375,7 +389,7 @@ class Job(ModelConfigDefaults):
             return _validate_plugin_config(
                 plugin=plugin,
                 values=base_values,
-                job_fields=list(cls.__fields__.keys()),
+                job_fields=list(cls.model_fields.keys()),
             )
         return values
 
@@ -411,6 +425,8 @@ class License(ModelConfigDefaults):
     spdx: Optional[StrictStr] = None
     path: Optional[StrictStr] = None
 
+    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
+    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
     @validator("path", always=True)
     def disallow_setting_both_sources(
         cls, path: str, values: Dict[str, str]
@@ -427,9 +443,10 @@ class Config(ModelConfigDefaults):
 
     pipeline: List[List[_Identifier]]
     jobs: Dict[StrictStr, List[Job]]
-    license: Optional[License]
+    license: Optional[License] = None
 
-    @pydantic.validator("pipeline", pre=True)
+    @field_validator("pipeline", mode="before")
+    @classmethod
     def validate_pipeline(
         cls, v: List[Union[_Identifier, List[_Identifier]]]
     ) -> List[List[_Identifier]]:
@@ -438,7 +455,8 @@ class Config(ModelConfigDefaults):
     # XXX cjwatson 2021-11-17: This expansion strategy works, but it may
     # produce suboptimal error messages, and doesn't have a good way to do
     # things like limiting the keys that can be set in a matrix.
-    @pydantic.root_validator(pre=True)
+    @model_validator(mode="before")
+    @classmethod
     def expand_matrix(
         cls, values: Dict[StrictStr, Any]
     ) -> Dict[StrictStr, Any]:
@@ -469,4 +487,4 @@ class Config(ModelConfigDefaults):
                 f"'{resolved_path}' is not in the subpath of '{project_dir}'."
             )
         content = load_yaml(path)
-        return cls.parse_obj(content)
+        return cls.model_validate(content)

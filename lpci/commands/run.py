@@ -15,6 +15,7 @@ from tempfile import NamedTemporaryFile
 from typing import Dict, List, Optional, Set
 
 import requests
+import urllib
 import yaml
 from craft_cli import BaseCommand, EmitterMode, emit
 from craft_providers import Executor, lxd
@@ -361,6 +362,8 @@ def _install_apt_packages(
         if package_repositories:
             sources += "\n" + "\n".join(package_repositories)
             if secrets:
+                # Pydantic URL encodes the template, we need to reverse it
+                sources = urllib.parse.unquote(sources)
                 template = Environment(loader=BaseLoader()).from_string(
                     sources
                 )
@@ -602,7 +605,7 @@ def _run_job(
             # `Output.properties` instead.
             if job.output.properties is None:
                 job.output.properties = dict()
-            values = config.license.dict()
+            values = config.license.model_dump()
             # workaround necessary to please mypy
             assert isinstance(job.output.properties, dict)
             for key, value in values.items():
