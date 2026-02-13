@@ -1,5 +1,5 @@
 craft-cli
-craft-providers>=1.24.0  # 1.24.0 added support for Oracular
+craft-providers>=3.3.0
 launchpadlib[keyring]
 pydantic
 PyYAML>=6.0.1  # 6.0.0 is not compatible with a current cython version
