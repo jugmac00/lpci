@@ -140,8 +140,6 @@ class MiniCondaPlugin(BasePlugin):
                     python -m build .
     """
 
-    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(BaseConfig):
         conda_packages: Optional[List[StrictStr]] = None
         conda_python: Optional[StrictStr] = None
@@ -259,8 +257,6 @@ class CondaBuildPlugin(MiniCondaPlugin):
                     python -m build .
     """
 
-    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(MiniCondaPlugin.Config):
         build_target: Optional[StrictStr] = None
         conda_channels: Optional[List[StrictStr]] = None
@@ -440,8 +436,6 @@ class GolangPlugin(BasePlugin):
     `package-repositories`.
     """
 
-    # TODO[pydantic]: The `Config` class inherits from another class, please create the `model_config` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
     class Config(BaseConfig):
         golang_version: StrictStr
 

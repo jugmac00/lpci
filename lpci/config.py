@@ -200,8 +200,7 @@ class PackageRepository(ModelConfigDefaults):
             return ["main"]
         return v
 
-    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
+    # TODO[pydantic]: Change this to field_validator
     @validator("url", pre=True, always=True)
     def infer_url_if_ppa_is_set(
         cls, v: AnyHttpUrl, values: Dict[str, Any]
@@ -216,8 +215,7 @@ class PackageRepository(ModelConfigDefaults):
             )
         return v
 
-    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
+    # TODO[pydantic]: Change this to field_validator
     @validator("formats", pre=True, always=True)
     def set_formats_default_value(
         cls, v: List[PackageFormat]
@@ -425,8 +423,7 @@ class License(ModelConfigDefaults):
     spdx: Optional[StrictStr] = None
     path: Optional[StrictStr] = None
 
-    # TODO[pydantic]: We couldn't refactor the `validator`, please replace it by `field_validator` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-validators for more information.
+    # TODO[pydantic]: Change this to field_validator
     @validator("path", always=True)
     def disallow_setting_both_sources(
         cls, path: str, values: Dict[str, str]
