@@ -41,3 +41,18 @@ there are the following known issues for which there is no known solution:
   we do not currently intend to change this behaviour.
   However, you can simulate the behaviour of a CI run by making a fresh clone
   of your branch and running ``lpci`` there.
+
+- Strictly-confined snaps may fail with "Permission denied" errors when invoked
+  by their command name in lpci jobs. This issue only occurs when running jobs
+  through Launchpad CI.
+
+  This occurs because lpci runs jobs in ``/build/lpci/project/``, which is not
+  accessible to strictly-confined snaps due to AppArmor restrictions. Snaps can
+  typically only access home directories and removable media.
+
+  **Workaround**: Invoke the snap using its full path instead of the command
+  name. For example, use ``/snap/ruff/current/bin/ruff`` instead of ``ruff``.
+  This bypasses the snap launcher and its confinement restrictions.
+
+  See `bug #2139277 <https://bugs.launchpad.net/lpci/+bug/2139277>`_ for more
+  details.
