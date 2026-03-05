@@ -20,6 +20,7 @@ SERIES_TO_BUILDD_IMAGE_ALIAS = {
     "jammy": bases.BuilddBaseAlias.JAMMY,
     "noble": bases.BuilddBaseAlias.NOBLE,
     "plucky": bases.BuilddBaseAlias.PLUCKY,
+    "questing": bases.BuilddBaseAlias.QUESTING,
     "devel": bases.BuilddBaseAlias.DEVEL,
 }
 
