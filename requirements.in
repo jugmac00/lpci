@@ -1,5 +1,5 @@
 craft-cli
-craft-providers>=3.3.0
+craft-providers>=3.5.0
 launchpadlib[keyring]
 pydantic>=2.0
 PyYAML>=6.0.1  # 6.0.0 is not compatible with a current cython version
