@@ -5,6 +5,7 @@ Version history
 0.2.15 (unreleased)
 ===================
 
+- Add pre-commit plugin which runs `pre-commit --all-files`.
 - Run `lpci`'s own CI checks on jammy now that the `lpci` snap uses the
   `core22` base.
 - Drop support for Ubuntu 23.10 (Mantic) and 24.10 (Oracular)

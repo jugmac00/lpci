@@ -6,6 +6,7 @@ from __future__ import annotations  # isort:skip
 __all__ = [
     "ToxPlugin",
     "PyProjectBuildPlugin",
+    "PreCommitPlugin",
     "MiniCondaPlugin",
     "CondaBuildPlugin",
     "GolangPlugin",
@@ -111,6 +112,33 @@ class PyProjectBuildPlugin(BasePlugin):
             "python3 -m venv /tmp/lpci-build-venv && "
             "/tmp/lpci-build-venv/bin/pip install build==0.7.0 && "
             "/tmp/lpci-build-venv/bin/python -m build"
+        )
+
+
+@register(name="pre-commit")
+class PreCommitPlugin(BasePlugin):
+    """Installs `pre-commit` and runs all configured hooks.
+
+    Usage:
+        In `.launchpad.yaml` create a key/value pair with `plugin` and
+        `pre-commit` within the job definition.
+    """
+
+    @hookimpl
+    def lpci_install_packages(self) -> list[str]:
+        return ["python3-venv", "git"]
+
+    @hookimpl
+    def lpci_execute_run(self) -> str:
+        # Create a virtual environment and install pre-commit into it to avoid
+        # conflicts with PEP 668 (externally-managed-environment) on
+        # Ubuntu 24.04+ while maintaining compatibility with older releases.
+        # Also, pinned pre-commit to version 3.5.0 to keep it compatible with
+        # Python 3.8.
+        return (
+            "python3 -m venv /tmp/lpci-pre-commit-venv && "
+            "/tmp/lpci-pre-commit-venv/bin/pip install pre-commit==3.5.0 && "
+            "/tmp/lpci-pre-commit-venv/bin/pre-commit run --all-files"
         )
 
 

@@ -247,6 +247,71 @@ class TestPlugins(CommandBaseTestCase):
             execute_run.call_args_list,
         )
 
+    @patch("lpci.commands.run.get_provider")
+    @patch("lpci.commands.run.get_host_architecture", return_value="amd64")
+    def test_pre_commit_plugin(
+        self, mock_get_host_architecture, mock_get_provider
+    ):
+        launcher = Mock(spec=launch)
+        provider = makeLXDProvider(lxd_launcher=launcher)
+        mock_get_provider.return_value = provider
+        execute_run = launcher.return_value.execute_run
+        execute_run.return_value = subprocess.CompletedProcess([], 0)
+        config = dedent("""
+            pipeline:
+                - lint
+
+            jobs:
+                lint:
+                    series: focal
+                    architectures: amd64
+                    plugin: pre-commit
+            """)
+        Path(".launchpad.yaml").write_text(config)
+
+        self.run_command("run")
+
+        self.assertEqual(
+            [
+                call(
+                    ["apt", "update"],
+                    cwd=PosixPath("/build/lpci/project"),
+                    env={},
+                    stdout=ANY,
+                    stderr=ANY,
+                ),
+                call(
+                    [
+                        "apt",
+                        "install",
+                        "-y",
+                        "python3-venv",
+                        "git",
+                    ],
+                    cwd=PosixPath("/build/lpci/project"),
+                    env={},
+                    stdout=ANY,
+                    stderr=ANY,
+                ),
+                call(
+                    [
+                        "bash",
+                        "--noprofile",
+                        "--norc",
+                        "-ec",
+                        "python3 -m venv /tmp/lpci-pre-commit-venv && "
+                        "/tmp/lpci-pre-commit-venv/bin/pip install pre-commit==3.5.0 && "  # noqa: E501
+                        "/tmp/lpci-pre-commit-venv/bin/pre-commit run --all-files",  # noqa: E501
+                    ],
+                    cwd=PosixPath("/build/lpci/project"),
+                    env={},
+                    stdout=ANY,
+                    stderr=ANY,
+                ),
+            ],
+            execute_run.call_args_list,
+        )
+
     def test_plugin_config_raises_notimplementederror(self):
         config = dedent("""
             pipeline:
