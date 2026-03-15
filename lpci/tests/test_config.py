@@ -61,9 +61,7 @@ class TestConfig(TestCase):
             )
 
     def test_load(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - [test]
 
@@ -75,9 +73,7 @@ class TestConfig(TestCase):
                         run: |
                             tox
                         run-after: coverage report
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertThat(
             config,
@@ -104,9 +100,7 @@ class TestConfig(TestCase):
     def test_load_single_pipeline(self):
         # A single pipeline element can be written as a string, and is
         # automatically wrapped in a list.
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -114,18 +108,14 @@ class TestConfig(TestCase):
                     test:
                         series: focal
                         architectures: [amd64]
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual([["test"]], config.pipeline)
 
     def test_load_single_architecture(self):
         # A single architecture can be written as a string, and is
         # automatically wrapped in a list.
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -133,17 +123,13 @@ class TestConfig(TestCase):
                     test:
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(["amd64"], config.jobs["test"][0].architectures)
 
     def test_bad_job_name(self):
         # Job names must be identifiers.
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - foo:bar
 
@@ -151,18 +137,14 @@ class TestConfig(TestCase):
                     'foo:bar':
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_bad_series_name(self):
         # Series names must be identifiers.
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -170,18 +152,14 @@ class TestConfig(TestCase):
                     test:
                         series: something/bad
                         architectures: amd64
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_bad_architecture_name(self):
         # Architecture names must be identifiers.
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -189,17 +167,13 @@ class TestConfig(TestCase):
                     test:
                         series: focal
                         architectures: 'not this'
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError, r"String should match pattern", Config.load, path
         )
 
     def test_expands_matrix(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -213,9 +187,7 @@ class TestConfig(TestCase):
                               architectures: amd64
                               run: tox -e py38
                         run: tox
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertThat(
             config,
@@ -243,9 +215,7 @@ class TestConfig(TestCase):
         )
 
     def test_load_environment(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -257,18 +227,14 @@ class TestConfig(TestCase):
                             ACTIVE: 1
                             SKIP: 0
 
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(
             {"ACTIVE": "1", "SKIP": "0"}, config.jobs["test"][0].environment
         )
 
     def test_output(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - build
 
@@ -285,9 +251,7 @@ class TestConfig(TestCase):
                                 foo: bar
                             dynamic-properties: properties
                             expires: 1:00:00
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertThat(
             config.jobs["build"][0].output,
@@ -302,9 +266,7 @@ class TestConfig(TestCase):
         )
 
     def test_output_negative_expires(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - build
 
@@ -315,9 +277,7 @@ class TestConfig(TestCase):
                         run: pyproject-build
                         output:
                             expires: -1:00:00
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             r"non-negative duration expected",
@@ -326,9 +286,7 @@ class TestConfig(TestCase):
         )
 
     def test_input(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - build
                     - test
@@ -349,9 +307,7 @@ class TestConfig(TestCase):
                         input:
                             job-name: build
                             target-directory: artifacts
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertThat(
             config.jobs["test"][0].input,
@@ -361,9 +317,7 @@ class TestConfig(TestCase):
         )
 
     def test_load_snaps(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -372,9 +326,7 @@ class TestConfig(TestCase):
                         series: focal
                         architectures: amd64
                         snaps: [name: chromium, name: firefox]
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(
             [
@@ -385,9 +337,7 @@ class TestConfig(TestCase):
         )
 
     def test_load_config_without_snaps(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -395,16 +345,12 @@ class TestConfig(TestCase):
                     test:
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(None, config.jobs["test"][0].snaps)
 
     def test_load_package(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -413,16 +359,12 @@ class TestConfig(TestCase):
                         series: focal
                         architectures: amd64
                         packages: [nginx, apache2]
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(["nginx", "apache2"], config.jobs["test"][0].packages)
 
     def test_load_config_without_packages(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -430,16 +372,12 @@ class TestConfig(TestCase):
                     test:
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         self.assertEqual(None, config.jobs["test"][0].packages)
 
     def test_load_plugin(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -449,18 +387,14 @@ class TestConfig(TestCase):
                         architectures: amd64
                         packages: [nginx, apache2]
                         plugin: tox
-                """
-            )
-        )
+                """))
 
         config = Config.load(path)
 
         self.assertEqual("tox", config.jobs["test"][0].plugin)
 
     def test_package_repositories(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -481,9 +415,7 @@ class TestConfig(TestCase):
                               suites: [focal]
                               url: https://canonical.example.org/artifactory/jammy-golang-backport
                               trusted: false
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
 
         config = Config.load(path)
 
@@ -520,9 +452,7 @@ class TestConfig(TestCase):
         - jammy
         - noble
         """
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -552,9 +482,7 @@ class TestConfig(TestCase):
                               components: [main]
                               suites: [noble]
                               url: https://canonical.example.org/artifactory/noble-golang-backport
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
 
         config = Config.load(path)
 
@@ -601,9 +529,7 @@ class TestConfig(TestCase):
         )
 
     def test_package_repositories_as_string(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -630,9 +556,7 @@ class TestConfig(TestCase):
                               suites: [focal]
                               url: https://canonical.example.org/artifactory/jammy-golang-backport
                               trusted: false
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
         config = Config.load(path)
         expected = [
             "deb https://canonical.example.org/artifactory/jammy-golang-backport focal main",  # noqa: E501
@@ -669,9 +593,7 @@ class TestConfig(TestCase):
         )
 
     def test_default_values_for_package_repository_suites_and_formats(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -685,9 +607,7 @@ class TestConfig(TestCase):
                             - type: apt
                               url: https://canonical.example.org/ubuntu
                               components: [main]
-                """
-            )
-        )
+                """))
         config = Config.load(path)
 
         package_repository_1 = config.jobs["test"][0].package_repositories[0]
@@ -707,9 +627,7 @@ class TestConfig(TestCase):
         )
 
     def test_missing_ppa_and_url(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -722,9 +640,7 @@ class TestConfig(TestCase):
                               formats: [deb, deb-src]
                               components: [main]
                               suites: [focal]
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             r"One of the following keys is required with an appropriate"
@@ -734,9 +650,7 @@ class TestConfig(TestCase):
         )
 
     def test_both_ppa_and_url_provided(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -750,9 +664,7 @@ class TestConfig(TestCase):
                               suites: [focal]
                               ppa: launchpad/ppa
                               url: https://canonical.example.com
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             r"Only one of the following keys can be specified:"
@@ -762,9 +674,7 @@ class TestConfig(TestCase):
         )
 
     def test_missing_components_when_url_is_specified(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -777,9 +687,7 @@ class TestConfig(TestCase):
                               formats: [deb, deb-src]
                               suites: [focal]
                               url: https://canonical.example.com
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             r"The 'components' key is required when the 'url' key"
@@ -789,9 +697,7 @@ class TestConfig(TestCase):
         )
 
     def test_both_ppa_and_components_specified(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -804,9 +710,7 @@ class TestConfig(TestCase):
                               formats: [deb, deb-src]
                               components: [main]
                               ppa: launchpad/ppa
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             r"The 'components' key is not allowed when the 'ppa' key is"
@@ -816,9 +720,7 @@ class TestConfig(TestCase):
         )
 
     def test_ppa_shortform_url_and_components_automatically_inferred(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
                 jobs:
@@ -835,9 +737,7 @@ class TestConfig(TestCase):
                               formats: [deb, deb-src]
                               suites: [focal]
                               ppa: launchpad/debian/ppa2
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         package_repository = config.jobs["test"][0].package_repositories[0]
         package_repository_2 = config.jobs["test"][0].package_repositories[1]
@@ -860,9 +760,7 @@ class TestConfig(TestCase):
         self.assertEqual(["main"], package_repository_2.components)
 
     def test_specify_license_via_spdx(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -872,9 +770,7 @@ class TestConfig(TestCase):
                         architectures: amd64
                 license:
                     spdx: "MIT"
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
         config = Config.load(path)
 
         # workaround necessary to please mypy
@@ -882,9 +778,7 @@ class TestConfig(TestCase):
         self.assertEqual("MIT", config.license.spdx)
 
     def test_specify_license_via_path(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -894,9 +788,7 @@ class TestConfig(TestCase):
                         architectures: amd64
                 license:
                     path: LICENSE.txt
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
         config = Config.load(path)
 
         # workaround necessary to please mypy
@@ -904,9 +796,7 @@ class TestConfig(TestCase):
         self.assertEqual("LICENSE.txt", config.license.path)
 
     def test_license_setting_both_sources_not_allowed(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -917,9 +807,7 @@ class TestConfig(TestCase):
                 license:
                     spdx: MIT
                     path: LICENSE.txt
-                """  # noqa: E501
-            )
-        )
+                """))  # noqa: E501
         self.assertRaisesRegex(
             ValidationError,
             "You cannot set `spdx` and `path` at the same time.",
@@ -928,9 +816,7 @@ class TestConfig(TestCase):
         )
 
     def test_root_value(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -939,17 +825,13 @@ class TestConfig(TestCase):
                         root: True
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         config = Config.load(path)
         root_value = config.jobs["test"][0].root
         self.assertEqual(True, root_value)
 
     def test_bad_root_value(self):
-        path = self.create_config(
-            dedent(
-                """
+        path = self.create_config(dedent("""
                 pipeline:
                     - test
 
@@ -958,9 +840,7 @@ class TestConfig(TestCase):
                         root: bad_value
                         series: focal
                         architectures: amd64
-                """
-            )
-        )
+                """))
         self.assertRaisesRegex(
             ValidationError,
             "You configured `root` parameter, "

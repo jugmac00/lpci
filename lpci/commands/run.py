@@ -9,13 +9,13 @@ import os
 import shlex
 import subprocess
 import tempfile
+import urllib
 from argparse import ArgumentParser, Namespace
 from pathlib import Path, PurePath
 from tempfile import NamedTemporaryFile
 from typing import Dict, List, Optional, Set
 
 import requests
-import urllib
 import yaml
 from craft_cli import BaseCommand, EmitterMode, emit
 from craft_providers import Executor, lxd

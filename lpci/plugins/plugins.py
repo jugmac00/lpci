@@ -27,9 +27,7 @@ if TYPE_CHECKING:
     from lpci.config import Job  # pragma: no cover
 
 
-class BaseConfig(
-    pydantic.BaseModel
-):
+class BaseConfig(pydantic.BaseModel):
     """Base config for plugin models."""
 
     model_config = ConfigDict(
@@ -206,8 +204,7 @@ class MiniCondaPlugin(BasePlugin):
     def lpci_execute_before_run(self) -> str:
         run = self.config.run_before or ""
         conda_channels = " ".join(f"-c {_}" for _ in self.conda_channels)
-        return textwrap.dedent(
-            f"""
+        return textwrap.dedent(f"""
         if [ ! -d "$HOME/miniconda3" ]; then
             wget -O /tmp/miniconda.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
             chmod +x /tmp/miniconda.sh
@@ -215,8 +212,7 @@ class MiniCondaPlugin(BasePlugin):
         fi
         export PATH=$HOME/miniconda3/bin:$PATH
         conda install -q -y {conda_channels} {' '.join(self.conda_packages)}
-        {run}"""  # noqa:E501
-        )
+        {run}""")  # noqa:E501
 
     @hookimpl
     def lpci_execute_run(self) -> str:
@@ -401,12 +397,10 @@ class CondaBuildPlugin(MiniCondaPlugin):
         configs = f" {configs}" if configs else ""
         build_command = "conda-build --no-anaconda-upload --output-folder dist"
         run_command = self.config.run or ""
-        return textwrap.dedent(
-            f"""
+        return textwrap.dedent(f"""
             export PATH=$HOME/miniconda3/bin:$PATH
             {build_command}{conda_channels}{configs} {self.build_target}
-            {run_command}"""
-        )
+            {run_command}""")
 
 
 @register(name="golang")
@@ -453,8 +447,6 @@ class GolangPlugin(BasePlugin):
     def lpci_execute_run(self) -> str:
         version = self.get_plugin_config().golang_version
         run_command = self.config.run or ""
-        return textwrap.dedent(
-            f"""
+        return textwrap.dedent(f"""
             export PATH=/usr/lib/go-{version}/bin/:$PATH
-            {run_command}"""
-        )
+            {run_command}""")

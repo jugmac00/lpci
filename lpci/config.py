@@ -1,15 +1,32 @@
 # Copyright 2021-2022 Canonical Ltd.  This software is licensed under the
 # GNU General Public License version 3 (see the file LICENSE).
 
-import re
 from datetime import timedelta
 from enum import Enum
 from pathlib import Path
-from typing import Annotated, Any, Dict, Iterator, List, Optional, Tuple, Type, Union
+from typing import (
+    Annotated,
+    Any,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Tuple,
+    Type,
+    Union,
+)
 
 import pydantic
 from craft_cli import emit
-from pydantic import ConfigDict, StringConstraints, field_validator, model_validator, AnyHttpUrl, StrictStr, validator, constr
+from pydantic import (
+    AnyHttpUrl,
+    ConfigDict,
+    StrictStr,
+    StringConstraints,
+    field_validator,
+    model_validator,
+    validator,
+)
 
 from lpci.errors import ConfigurationError
 from lpci.plugins import PLUGINS
@@ -25,17 +42,15 @@ Compare `lp.app.validators.name` in Launchpad, though we also permit
 
 underscores here.
 
-""" 
+"""
 _Identifier = Annotated[
-    StrictStr, 
-    StringConstraints(pattern=r"^[a-z0-9][a-z0-9\+\._\-]+$")
+    StrictStr, StringConstraints(pattern=r"^[a-z0-9][a-z0-9\+\._\-]+$")
 ]
 
 
-class ModelConfigDefaults(
-    pydantic.BaseModel
-):
+class ModelConfigDefaults(pydantic.BaseModel):
     """Define lpci's model defaults."""
+
     model_config = ConfigDict(
         extra="forbid",
         alias_generator=lambda s: s.replace("_", "-"),
@@ -129,11 +144,13 @@ class PackageSuite(str, Enum):
     noble = "noble"  # 24.04
 
 
-# We use StrictStr to replicate 'strict = True', ensuring Pydantic 
+# We use StrictStr to replicate 'strict = True', ensuring Pydantic
 # doesn't try to coerce other types (like numbers) into this string.
 PPAShortFormURL = Annotated[
-    StrictStr, 
-    StringConstraints(pattern=r"^[a-z0-9][a-z0-9\+\._\-]+(/[a-z0-9][a-z0-9\+\._\-]+){1,2}$")
+    StrictStr,
+    StringConstraints(
+        pattern=r"^[a-z0-9][a-z0-9\+\._\-]+(/[a-z0-9][a-z0-9\+\._\-]+){1,2}$"
+    ),
 ]
 
 
@@ -393,7 +410,7 @@ class Job(ModelConfigDefaults):
 
 
 def _expand_job_values(
-    values: Dict[StrictStr, Any]
+    values: Dict[StrictStr, Any],
 ) -> List[Dict[StrictStr, Any]]:
     expanded_values = []
     if "matrix" in values:

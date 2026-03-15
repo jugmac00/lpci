@@ -10,7 +10,7 @@ from unittest.mock import ANY, Mock, call, patch
 
 from craft_providers.lxd import launch
 from fixtures import TempDir
-from pydantic import field_validator, StrictStr, ValidationError
+from pydantic import StrictStr, ValidationError, field_validator
 
 import lpci.config
 from lpci.commands.tests import CommandBaseTestCase
@@ -37,8 +37,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -48,8 +47,7 @@ class TestPlugins(CommandBaseTestCase):
                     architectures: amd64
                     packages: [nginx, apache2]
                     plugin: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
@@ -106,8 +104,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -118,8 +115,7 @@ class TestPlugins(CommandBaseTestCase):
                     packages: [nginx, apache2]
                     run: non-existing
                     plugin: non-existing
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -137,8 +133,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -149,8 +144,7 @@ class TestPlugins(CommandBaseTestCase):
                     packages: [nginx, apache2]
                     run: ls
                     plugin: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
@@ -199,8 +193,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -209,8 +202,7 @@ class TestPlugins(CommandBaseTestCase):
                     series: focal
                     architectures: amd64
                     plugin: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
@@ -256,8 +248,7 @@ class TestPlugins(CommandBaseTestCase):
         )
 
     def test_plugin_config_raises_notimplementederror(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -266,8 +257,7 @@ class TestPlugins(CommandBaseTestCase):
                     series: focal
                     architectures: amd64
                     plugin: pyproject-build
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         config_obj = lpci.config.Config.load(config_path)
@@ -285,8 +275,7 @@ class TestPlugins(CommandBaseTestCase):
         )
 
     def test_plugin_config_sets_values(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -296,8 +285,7 @@ class TestPlugins(CommandBaseTestCase):
                     architectures: amd64
                     plugin: fake-plugin
                     python-version: 3.8
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
 
@@ -339,8 +327,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -357,11 +344,9 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
-        pre_run_command = dedent(
-            """
+        pre_run_command = dedent("""
         if [ ! -d "$HOME/miniconda3" ]; then
             wget -O /tmp/miniconda.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
             chmod +x /tmp/miniconda.sh
@@ -369,8 +354,7 @@ class TestPlugins(CommandBaseTestCase):
         fi
         export PATH=$HOME/miniconda3/bin:$PATH
         conda install -q -y -c conda-forge -c defaults PYTHON=3.8 mamba pip
-        """  # noqa:E501
-        )
+        """)  # noqa:E501
 
         run_command = dedent("""pip install --upgrade pytest\n""")
         post_run_command = (
@@ -448,8 +432,7 @@ class TestPlugins(CommandBaseTestCase):
         )
 
     def test_miniconda_plugin_works_without_plugin_settings(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -460,8 +443,7 @@ class TestPlugins(CommandBaseTestCase):
                     plugin: miniconda
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         config_obj = lpci.config.Config.load(config_path)
@@ -480,8 +462,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual(["PYTHON=3.8", "pip"], plugin_match[0].conda_packages)
 
     def test_conda_build_plugin_settings(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -493,8 +474,7 @@ class TestPlugins(CommandBaseTestCase):
                     plugin: conda-build
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         config_obj = lpci.config.Config.load(config_path)
@@ -525,8 +505,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -544,14 +523,12 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("info/recipe/parent").mkdir(parents=True)
         Path("info/recipe/meta.yaml").touch()
         Path("info/recipe/parent/meta.yaml").touch()
-        pre_run_command = dedent(
-            """
+        pre_run_command = dedent("""
         if [ ! -d "$HOME/miniconda3" ]; then
             wget -O /tmp/miniconda.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
             chmod +x /tmp/miniconda.sh
@@ -559,15 +536,12 @@ class TestPlugins(CommandBaseTestCase):
         fi
         export PATH=$HOME/miniconda3/bin:$PATH
         conda install -q -y -c conda-forge -c defaults -c https://user:pass@canonical.example.com/artifactory/soss-conda-stable-local/ PYTHON=3.8 conda-build mamba pip
-        """  # noqa:E501
-        )
-        run_command = dedent(
-            """
+        """)  # noqa:E501
+        run_command = dedent("""
             export PATH=$HOME/miniconda3/bin:$PATH
             conda-build --no-anaconda-upload --output-folder dist -c conda-forge -c defaults -c https://user:pass@canonical.example.com/artifactory/soss-conda-stable-local/ info/recipe/parent
             pip install --upgrade pytest
-        """  # noqa: E501
-        )
+        """)  # noqa: E501
         post_run_command = (
             "export PATH=$HOME/miniconda3/bin:$PATH; conda env export"
         )
@@ -672,8 +646,7 @@ class TestPlugins(CommandBaseTestCase):
         )
 
     def test_conda_build_plugin_finds_recipe(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -690,8 +663,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         Path("include/fake_subdir").mkdir(parents=True)
@@ -708,8 +680,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual("info/recipe", plugin_match[0].build_target)
 
     def test_conda_build_plugin_finds_recipe_custom_folder(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -727,8 +698,7 @@ class TestPlugins(CommandBaseTestCase):
                     recipe-folder: custominfo
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         Path("include/fake_subdir").mkdir(parents=True)
@@ -758,8 +728,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual("custominfo/recipe", plugin_match[0].build_target)
 
     def test_conda_build_plugin_finds_recipe_with_fake_parent(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -776,8 +745,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         meta_yaml = Path("info/recipe/meta.yaml")
@@ -796,8 +764,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual("info/recipe", plugin_match[0].build_target)
 
     def test_conda_build_plugin_finds_parent_recipe(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -814,8 +781,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         Path("include/fake_subdir").mkdir(parents=True)
@@ -834,8 +800,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual("info/recipe/parent", plugin_match[0].build_target)
 
     def test_conda_build_plugin_uses_child_vars_with_parent_recipe(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -852,15 +817,12 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
-        run_command = dedent(
-            """
+        """)
+        run_command = dedent("""
             export PATH=$HOME/miniconda3/bin:$PATH
             conda-build --no-anaconda-upload --output-folder dist -c conda-forge -c defaults -m info/recipe/parent/conda_build_config.yaml -m info/recipe/conda_build_config.yaml info/recipe/parent
             pip install --upgrade pytest
-        """  # noqa: E501
-        )
+        """)  # noqa: E501
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         Path("include/fake_subdir").mkdir(parents=True)
@@ -889,8 +851,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertEqual(run_command, plugin_match[0].lpci_execute_run())
 
     def test_conda_build_plugin_renames_recipe_templates(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -907,8 +868,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         meta_yaml = Path("info/recipe/meta.yaml")
@@ -927,8 +887,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertFalse(template_meta_yaml.is_file())
 
     def test_conda_build_plugin_raises_error_if_no_recipe(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -945,8 +904,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         config_obj = lpci.config.Config.load(config_path)
@@ -960,8 +918,7 @@ class TestPlugins(CommandBaseTestCase):
     def test_conda_build_plugin_raises_error_if_no_recipe_in_recipe_folder(
         self,
     ):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -978,8 +935,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-        """
-        )
+        """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
         Path("include/fake_subdir").mkdir(parents=True)
@@ -1008,8 +964,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1027,8 +982,7 @@ class TestPlugins(CommandBaseTestCase):
                     conda-python: 3.8
                     run: |
                         pip install --upgrade pytest
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1049,8 +1003,7 @@ class TestPlugins(CommandBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1062,8 +1015,7 @@ class TestPlugins(CommandBaseTestCase):
                     architectures: amd64
                     packages: [file, git]
                     run: go build -x examples/go-top.go
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
@@ -1111,8 +1063,7 @@ class TestPlugins(CommandBaseTestCase):
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         # we do not allow floats as e.g. `1.20` is a problematic value in YAML
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
             jobs:
@@ -1123,8 +1074,7 @@ class TestPlugins(CommandBaseTestCase):
                     architectures: amd64
                     packages: [file, git]
                     run: go build -x examples/go-top.go
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -1135,8 +1085,7 @@ class TestPlugins(CommandBaseTestCase):
         self.assertIn("Input should be a valid string", str(error))
 
     def test_load_golang_plugin_configuration_with_invalid_version(self):
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
             jobs:
@@ -1147,8 +1096,7 @@ class TestPlugins(CommandBaseTestCase):
                     architectures: amd64
                     packages: [file, git]
                     run: go build -x examples/go-top.go
-            """
-        )
+            """)
         config_path = Path(".launchpad.yaml")
         config_path.write_text(config)
 

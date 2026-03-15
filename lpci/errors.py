@@ -20,7 +20,7 @@ class CommandError(CraftError):
         super().__init__(message, retcode=retcode)
 
     def __eq__(self, other: Any) -> bool:
-        if type(self) != type(other):
+        if type(self) is not type(other):
             return NotImplemented
         return str(self) == str(other) and self.retcode == other.retcode
 

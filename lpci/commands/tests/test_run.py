@@ -148,8 +148,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build-wheel
 
@@ -158,8 +157,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         path = "%s/lpci-configuration.yaml" % self.tmp_config_path
         Path(path).write_text(config)
 
@@ -179,12 +177,10 @@ class TestRun(RunBaseTestCase):
         self, mock_get_host_architecture, mock_get_provider
     ):
         mock_get_provider.return_value = makeLXDProvider(is_ready=False)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline: []
             jobs: {}
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -203,14 +199,12 @@ class TestRun(RunBaseTestCase):
         self, mock_get_host_architecture, mock_get_provider
     ):
         mock_get_provider.return_value = makeLXDProvider()
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
             jobs: {}
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -236,8 +230,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -251,8 +244,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -281,8 +273,7 @@ class TestRun(RunBaseTestCase):
         self, mock_get_host_architecture, mock_get_provider
     ):
         mock_get_provider.return_value = makeLXDProvider()
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -290,8 +281,7 @@ class TestRun(RunBaseTestCase):
                 test:
                     series: focal
                     architectures: amd64
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -318,8 +308,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 2)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -333,8 +322,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -370,8 +358,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -385,8 +372,7 @@ class TestRun(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -433,8 +419,7 @@ class TestRun(RunBaseTestCase):
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -443,8 +428,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [git]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -511,8 +495,7 @@ class TestRun(RunBaseTestCase):
             ],
             status=404,
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -526,8 +509,7 @@ class TestRun(RunBaseTestCase):
                           ppa: example/foo
                           formats: [deb, deb-src]
                           suites: [focal]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -558,8 +540,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        test_key = dedent(
-            """
+        test_key = dedent("""
             -----BEGIN PGP PUBLIC KEY BLOCK-----
             Version: GnuPG v2
 
@@ -584,8 +565,7 @@ class TestRun(RunBaseTestCase):
             emKRA81ZM2WZ1iqYOXtEs5VrD/PtU0nvSAowgeWBmcOwWn3Om+pVsnSoFo46CDvo
             C6YXOWMOMFIxfVhPWqlBkWQsnXFzgk/Xyo4vlTY==Wq6H
             -----END PGP PUBLIC KEY BLOCK-----
-            """
-        )
+            """)
         test_key = json.dumps(test_key)
         responses.get(
             "{}/~example/+archive/ubuntu/foo".format(LAUNCHPAD_API_BASE_URL),
@@ -605,8 +585,7 @@ class TestRun(RunBaseTestCase):
             ],
             body=test_key,
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -624,8 +603,7 @@ class TestRun(RunBaseTestCase):
                           ppa: example/debian/bar
                           formats: [deb, deb-src]
                           suites: [focal]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
@@ -663,8 +641,7 @@ class TestRun(RunBaseTestCase):
         execute_run.side_effect = iter(
             [subprocess.CompletedProcess([], ret) for ret in (0, 100)]
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -673,8 +650,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [git]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -714,8 +690,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -724,8 +699,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command()
@@ -760,8 +734,7 @@ class TestRun(RunBaseTestCase):
         execute_run.side_effect = iter(
             [subprocess.CompletedProcess([], ret) for ret in (2, 0, 0)]
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - [lint, test]
                 - build-wheel
@@ -779,8 +752,7 @@ class TestRun(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -834,8 +806,7 @@ class TestRun(RunBaseTestCase):
         execute_run.side_effect = iter(
             [subprocess.CompletedProcess([], ret) for ret in (0, 0, 0)]
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - [lint, test]
                 - build-wheel
@@ -853,8 +824,7 @@ class TestRun(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -888,8 +858,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -906,8 +875,7 @@ class TestRun(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -960,8 +928,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -972,8 +939,7 @@ class TestRun(RunBaseTestCase):
                     run: tox
                     environment:
                         TOX_SKIP_ENV: '^(?!lint-)'
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -1002,8 +968,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1012,8 +977,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1054,8 +1018,7 @@ class TestRun(RunBaseTestCase):
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
         launcher.return_value.pull_file.side_effect = fake_pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1067,8 +1030,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         paths: ["*.tar.gz", "*.whl"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("test_1.0.tar.gz").write_bytes(b"")
         Path("test_1.0.whl").write_bytes(b"")
@@ -1121,8 +1083,7 @@ class TestRun(RunBaseTestCase):
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
         launcher.return_value.pull_file.side_effect = fake_pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1133,8 +1094,7 @@ class TestRun(RunBaseTestCase):
                     run: touch ../test_1.0_all.deb
                     output:
                         paths: ["../*.deb"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         result = self.run_command(
             "run", "--output-directory", str(target_path)
@@ -1176,8 +1136,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1189,8 +1148,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         paths: ["../../etc/shadow"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1220,8 +1178,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1233,8 +1190,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         paths: ["*.txt"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("symlink.txt").symlink_to("../../target.txt")
 
@@ -1268,8 +1224,7 @@ class TestRun(RunBaseTestCase):
             "File not found"
         )
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1281,8 +1236,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         paths: ["*.whl"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("test_1.0.whl").write_bytes(b"")
 
@@ -1313,8 +1267,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1326,8 +1279,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         paths: ["*.whl"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1360,8 +1312,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -1374,8 +1325,7 @@ class TestRun(RunBaseTestCase):
                     output:
                         properties:
                             foo: bar
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1405,8 +1355,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1418,8 +1367,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         dynamic-properties: properties
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("properties").write_text("version=0.1\n")
 
@@ -1450,8 +1398,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1466,8 +1413,7 @@ class TestRun(RunBaseTestCase):
                             version: "0.1"
                             to-be-removed: "x"
                         dynamic-properties: properties
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("properties").write_text(
             "version=0.2\nto-be-removed\nalready-missing\n"
@@ -1500,8 +1446,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1513,8 +1458,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         dynamic-properties: ../properties
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1544,8 +1488,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1557,8 +1500,7 @@ class TestRun(RunBaseTestCase):
                         true
                     output:
                         dynamic-properties: properties
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("properties").symlink_to("../target")
 
@@ -1597,8 +1539,7 @@ class TestRun(RunBaseTestCase):
         mock_get_project_path.return_value = self.tmp_project_path
         launcher.return_value.pull_file.side_effect = fake_pull_file
         launcher.return_value.push_file.side_effect = fake_push_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
                 - test
@@ -1620,8 +1561,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: artifacts
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("binary").write_bytes(b"binary")
         Path("dist").mkdir()
@@ -1701,8 +1641,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1714,8 +1653,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: artifacts
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -1753,8 +1691,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
                 - test
@@ -1776,8 +1713,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: artifacts
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("binary").touch()
 
@@ -1809,8 +1745,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
                 - test
@@ -1830,8 +1765,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: "../etc/secrets"
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("binary").touch()
 
@@ -1862,8 +1796,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
                 - test
@@ -1883,8 +1816,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: artifacts
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("binary").touch()
         Path("artifacts").symlink_to("../secrets")
@@ -1919,8 +1851,7 @@ class TestRun(RunBaseTestCase):
             "File not found"
         )
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
                 - test
@@ -1940,8 +1871,7 @@ class TestRun(RunBaseTestCase):
                     input:
                         job-name: build
                         target-directory: artifacts
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("binary").touch()
 
@@ -1978,8 +1908,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.side_effect = run_side_effect
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -1993,8 +1922,7 @@ class TestRun(RunBaseTestCase):
                           classic: True
                         - name: firefox
                           classic: True
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2087,8 +2015,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.side_effect = run_side_effect
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2098,8 +2025,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: tox
                     snaps: [chromium, firefox]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         result = self.run_command("run")
         self.assertEqual(0, result.exit_code)
@@ -2178,8 +2104,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2189,8 +2114,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: tox
                     snaps: [1, True, 3]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         result = self.run_command("run")
         self.assertEqual(1, result.exit_code)
@@ -2224,8 +2148,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.side_effect = run_side_effect
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2238,8 +2161,7 @@ class TestRun(RunBaseTestCase):
                         - name: black
                           channel: 22/stable
                         - firefox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2319,8 +2241,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2331,8 +2252,7 @@ class TestRun(RunBaseTestCase):
                     run: tox
                     snaps:
                         - classic: True
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2353,8 +2273,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2366,8 +2285,7 @@ class TestRun(RunBaseTestCase):
                     snaps:
                         - name: chromium
                           channel:
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2389,8 +2307,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2402,8 +2319,7 @@ class TestRun(RunBaseTestCase):
                     snaps:
                         - name: chromium
                           classic:
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2426,8 +2342,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2439,8 +2354,7 @@ class TestRun(RunBaseTestCase):
                     snaps:
                         - name: chromium
                           classic: wrong_value
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2463,8 +2377,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2474,8 +2387,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: tox
                     packages: [nginx, apache2]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2524,8 +2436,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 100)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2535,8 +2446,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [unknown_package]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2571,8 +2481,7 @@ class TestRun(RunBaseTestCase):
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
         launcher.return_value.execute_run.side_effect = execute_run
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2581,8 +2490,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("-q", "run")
@@ -2606,8 +2514,7 @@ class TestRun(RunBaseTestCase):
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
         launcher.return_value.execute_run.side_effect = execute_run
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2616,8 +2523,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2651,8 +2557,7 @@ class TestRun(RunBaseTestCase):
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
         launcher.return_value.execute_run.side_effect = execute_run
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - test2
@@ -2666,8 +2571,7 @@ class TestRun(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run", "--clean")
@@ -2707,8 +2611,7 @@ class TestRun(RunBaseTestCase):
         launcher = Mock(spec=launch)
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2717,14 +2620,12 @@ class TestRun(RunBaseTestCase):
                     series: xenial
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         self.run_command("run")
 
-        updated_config = dedent(
-            """
+        updated_config = dedent("""
             pipeline:
                 - test
                 - test2
@@ -2743,8 +2644,7 @@ class TestRun(RunBaseTestCase):
                     series: jammy
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(updated_config)
 
         result = self.run_command("run", "--clean")
@@ -2790,8 +2690,7 @@ class TestRun(RunBaseTestCase):
         provider = makeLXDProvider(lxd_launcher=launcher)
         mock_get_provider.return_value = provider
         mock_run_job.side_effect = [None, CommandError("Mock error")]
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - test2
@@ -2810,8 +2709,7 @@ class TestRun(RunBaseTestCase):
                     series: jammy
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run", "--clean")
@@ -2847,8 +2745,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2857,8 +2754,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -2893,8 +2789,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -2905,8 +2800,7 @@ class TestRun(RunBaseTestCase):
                     run: tox
                     environment:
                         PIP_INDEX_URL: http://pypi.example.com/simple
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -2951,8 +2845,7 @@ class TestRun(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -2967,8 +2860,7 @@ class TestRun(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://canonical.example.org/artifactory/jammy-golang-backport
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -2982,13 +2874,11 @@ class TestRun(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb https://canonical.example.org/artifactory/jammy-golang-backport focal main universe
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -3012,8 +2902,7 @@ class TestRun(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -3028,8 +2917,7 @@ class TestRun(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: "https://{{auth}}@canonical.example.org/artifactory/jammy-golang-backport"
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         credentials = dedent('auth: "user:pass"')
@@ -3077,13 +2965,11 @@ class TestRun(RunBaseTestCase):
         file_contents = mock_info[0][1]["content"].read().decode()
 
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb https://user:pass@canonical.example.org/artifactory/jammy-golang-backport focal main universe
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -3107,8 +2993,7 @@ class TestRun(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -3117,8 +3002,7 @@ class TestRun(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [git]
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run", "--package-repository", "one more")
@@ -3132,13 +3016,11 @@ class TestRun(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             one more
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -3162,8 +3044,7 @@ class TestRun(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -3178,8 +3059,7 @@ class TestRun(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://repo-via-configuration
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -3197,14 +3077,12 @@ class TestRun(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             repo via cli
             deb https://repo-via-configuration/ focal main universe
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -3232,8 +3110,7 @@ class TestRun(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - job1
                 - job2
@@ -3259,8 +3136,7 @@ class TestRun(RunBaseTestCase):
                           components: [main]
                           formats: [deb]
                           suites: [focal]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         result = self.run_command("run")
         mock_info = launcher.return_value.push_file_io.call_args_list
@@ -3274,24 +3150,20 @@ class TestRun(RunBaseTestCase):
         )
         job1_sources_list = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb https://ppa.launchpadcontent.net/example/ppa/ubuntu focal main
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             job1_sources_list,
         )
         job2_sources_list = mock_info[1][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb https://canonical.example.org/repo focal main
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             job2_sources_list,
         )
 
@@ -3311,8 +3183,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3324,8 +3195,7 @@ class TestRun(RunBaseTestCase):
                         true
             license:
                 spdx: MIT
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -3355,8 +3225,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3368,8 +3237,7 @@ class TestRun(RunBaseTestCase):
                         true
             license:
                 path: LICENSE.txt
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -3399,8 +3267,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3414,8 +3281,7 @@ class TestRun(RunBaseTestCase):
                         paths: [.launchpad.yaml]
             license:
                 path: LICENSE.txt
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -3445,8 +3311,7 @@ class TestRun(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3461,8 +3326,7 @@ class TestRun(RunBaseTestCase):
                             foo: bar
             license:
                 path: LICENSE.txt
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -3491,8 +3355,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -3501,8 +3364,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -3531,8 +3393,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -3541,8 +3402,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run", "--gpu-nvidia")
@@ -3569,8 +3429,7 @@ class TestRun(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess("_lpci", 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3580,8 +3439,7 @@ class TestRun(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: whoami
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run")
@@ -3674,8 +3532,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -3692,8 +3549,7 @@ class TestRunOne(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         path = "%s/configuration.yaml" % self.tmp_config_path
         Path(path).write_text(config)
 
@@ -3713,14 +3569,12 @@ class TestRunOne(RunBaseTestCase):
         self, mock_get_host_architecture, mock_get_provider
     ):
         mock_get_provider.return_value = makeLXDProvider()
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
             jobs: {}
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "0")
@@ -3739,8 +3593,7 @@ class TestRunOne(RunBaseTestCase):
         self, mock_get_host_architecture, mock_get_provider
     ):
         mock_get_provider.return_value = makeLXDProvider()
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -3749,8 +3602,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "1")
@@ -3773,8 +3625,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 2)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -3788,8 +3639,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "build-wheel", "0")
@@ -3825,8 +3675,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -3843,8 +3692,7 @@ class TestRunOne(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "1")
@@ -3883,8 +3731,7 @@ class TestRunOne(RunBaseTestCase):
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
         launcher.return_value.pull_file.side_effect = fake_pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -3896,8 +3743,7 @@ class TestRunOne(RunBaseTestCase):
                         true
                     output:
                         paths: ["*.tar.gz", "*.whl"]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
         Path("test_1.0.tar.gz").write_bytes(b"")
         Path("test_1.0.whl").write_bytes(b"")
@@ -3943,8 +3789,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 2)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -3958,8 +3803,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "--clean", "build-wheel", "0")
@@ -4001,8 +3845,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
                 - build-wheel
@@ -4019,8 +3862,7 @@ class TestRunOne(RunBaseTestCase):
                     series: bionic
                     architectures: amd64
                     run: pyproject-build
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "--clean", "test", "1")
@@ -4054,8 +3896,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4064,8 +3905,7 @@ class TestRunOne(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [git]
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4119,8 +3959,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -4129,8 +3968,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4165,8 +4003,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -4175,8 +4012,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4213,8 +4049,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -4225,8 +4060,7 @@ class TestRunOne(RunBaseTestCase):
                     run: tox
                     environment:
                         PIP_INDEX_URL: http://pypi.example.com/simple
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4272,8 +4106,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4288,8 +4121,7 @@ class TestRunOne(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://canonical.example.org/artifactory/jammy-golang-backport
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "0")
@@ -4303,13 +4135,11 @@ class TestRunOne(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb https://canonical.example.org/artifactory/jammy-golang-backport focal main universe
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -4330,8 +4160,7 @@ class TestRunOne(RunBaseTestCase):
         launcher.return_value.pull_file.side_effect = FileNotFoundError(
             "File not found"
         )
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4346,8 +4175,7 @@ class TestRunOne(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://canonical.example.org/repodir
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "0")
@@ -4369,8 +4197,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4378,8 +4205,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: tox
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         credentials = dedent('auth: "user:pass"')
@@ -4417,8 +4243,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4433,8 +4258,7 @@ class TestRunOne(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://canonical.example.org/artifactory/jammy-golang-backport
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         credentials = dedent('auth: "user:pass"')
@@ -4484,13 +4308,11 @@ class TestRunOne(RunBaseTestCase):
         file_contents = mock_info[0][1]["content"].read().decode()
 
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
                 deb http://archive.ubuntu.com/ubuntu/ focal main restricted
                 deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
                 deb https://canonical.example.org/artifactory/jammy-golang-backport focal main universe
-                """  # noqa: E501
-            ),
+                """),  # noqa: E501
             file_contents,
         )
 
@@ -4514,8 +4336,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4524,8 +4345,7 @@ class TestRunOne(RunBaseTestCase):
                     architectures: amd64
                     run: ls -la
                     packages: [git]
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4541,13 +4361,11 @@ class TestRunOne(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             one more
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -4571,8 +4389,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run.return_value = subprocess.CompletedProcess([], 0)
         launcher.return_value.pull_file.side_effect = fake_pull_file
 
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
             jobs:
@@ -4587,8 +4404,7 @@ class TestRunOne(RunBaseTestCase):
                           components: [main, universe]
                           suites: [focal]
                           url: https://repo-via-configuration
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4604,14 +4420,12 @@ class TestRunOne(RunBaseTestCase):
 
         file_contents = mock_info[0][1]["content"].read().decode()
         self.assertEqual(
-            dedent(
-                """\
+            dedent("""\
             deb http://archive.ubuntu.com/ubuntu/ focal main restricted
             deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted
             repo via cli
             deb https://repo-via-configuration/ focal main universe
-            """  # noqa: E501
-            ),
+            """),  # noqa: E501
             file_contents,
         )
 
@@ -4631,8 +4445,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -4644,8 +4457,7 @@ class TestRunOne(RunBaseTestCase):
                         true
             license:
                 spdx: MIT
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4675,8 +4487,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -4688,8 +4499,7 @@ class TestRunOne(RunBaseTestCase):
                         true
             license:
                 path: LICENSE.txt
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4719,8 +4529,7 @@ class TestRunOne(RunBaseTestCase):
         execute_run = LocalExecuteRun(self.tmp_project_path)
         launcher.return_value.execute_run = execute_run
         mock_get_project_path.return_value = self.tmp_project_path
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - build
 
@@ -4735,8 +4544,7 @@ class TestRunOne(RunBaseTestCase):
                             foo: bar
             license:
                 path: LICENSE.txt
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command(
@@ -4765,8 +4573,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -4775,8 +4582,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "test", "0")
@@ -4805,8 +4611,7 @@ class TestRunOne(RunBaseTestCase):
         mock_get_provider.return_value = provider
         execute_run = launcher.return_value.execute_run
         execute_run.return_value = subprocess.CompletedProcess([], 0)
-        config = dedent(
-            """
+        config = dedent("""
             pipeline:
                 - test
 
@@ -4815,8 +4620,7 @@ class TestRunOne(RunBaseTestCase):
                     series: focal
                     architectures: amd64
                     run: echo test
-            """
-        )
+            """)
         Path(".launchpad.yaml").write_text(config)
 
         result = self.run_command("run-one", "--gpu-nvidia", "test", "0")

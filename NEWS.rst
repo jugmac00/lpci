@@ -7,7 +7,7 @@ Version history
 
 - Run `lpci`'s own CI checks on jammy now that the `lpci` snap uses the
   `core22` base.
-- Drop support for Ubuntu 23.10 (Mantic) and 24.10 (Oracular) 
+- Drop support for Ubuntu 23.10 (Mantic) and 24.10 (Oracular)
 - Add support for Ubuntu 25.04 (Plucky) and 25.10 (Questing)
 
 0.2.14 (2026-01-23)
