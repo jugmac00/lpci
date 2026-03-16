@@ -118,16 +118,17 @@ def _resolve_symlinks(
     :param paths: Paths to dereference.
     :return: Dereferenced version of each of the input paths.
     """
-    paths = (
-        instance.execute_run(
+    paths = [
+        PurePath(os.fsdecode(p))
+        for p in instance.execute_run(
             ["readlink", "-f", "-z", "--"] + [str(path) for path in paths],
             capture_output=True,
             check=True,
         )
         .stdout.rstrip(b"\0")
         .split(b"\0")
-    )
-    return [PurePath(os.fsdecode(p)) for p in paths]
+    ]
+    return paths
 
 
 def _copy_input_paths(
