@@ -23,9 +23,9 @@ from pydantic import (
     ConfigDict,
     StrictStr,
     StringConstraints,
+    ValidationInfo,
     field_validator,
     model_validator,
-    validator,
 )
 
 from lpci.errors import ConfigurationError
@@ -206,40 +206,19 @@ class PackageRepository(ModelConfigDefaults):
                     "The 'components' key is not allowed when the 'ppa' key is"
                     " specified. PPAs only support the 'main' component."
                 )
-
-        return values
-
-    @validator("components", pre=True, always=True)
-    def infer_components_if_ppa_is_set(
-        cls, v: List[PackageComponent], values: Dict[str, Any]
-    ) -> List[PackageComponent]:
-        if v is None and values["ppa"]:
-            return ["main"]
-        return v
-
-    # TODO[pydantic]: Change this to field_validator
-    @validator("url", pre=True, always=True)
-    def infer_url_if_ppa_is_set(
-        cls, v: AnyHttpUrl, values: Dict[str, Any]
-    ) -> AnyHttpUrl:
-        if v is None and values["ppa"]:
+            values["components"] = ["main"]
             owner, distribution, archive = get_ppa_url_parts(values["ppa"])
-            v = "{}/{}/{}/{}".format(
+            values["url"] = "{}/{}/{}/{}".format(
                 LAUNCHPAD_PPA_BASE_URL,
                 owner,
                 archive,
                 distribution,
             )
-        return v
 
-    # TODO[pydantic]: Change this to field_validator
-    @validator("formats", pre=True, always=True)
-    def set_formats_default_value(
-        cls, v: List[PackageFormat]
-    ) -> List[PackageFormat]:
-        if not v:
-            v = [PackageFormat.deb]
-        return v
+        if not values.get("formats"):
+            values["formats"] = ["deb"]
+
+        return values
 
     @field_validator("trusted")
     @classmethod
@@ -440,12 +419,12 @@ class License(ModelConfigDefaults):
     spdx: Optional[StrictStr] = None
     path: Optional[StrictStr] = None
 
-    # TODO[pydantic]: Change this to field_validator
-    @validator("path", always=True)
+    @field_validator("path")
+    @classmethod
     def disallow_setting_both_sources(
-        cls, path: str, values: Dict[str, str]
+        cls, path: str, info: ValidationInfo
     ) -> str:
-        if values.get("spdx") and path:
+        if info.data.get("spdx") and path:
             raise ValueError(
                 "You cannot set `spdx` and `path` at the same time."
             )
