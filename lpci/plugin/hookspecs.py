@@ -19,37 +19,37 @@ from lpci.plugin import NAME
 hookspec = pluggy.HookspecMarker(NAME)
 
 
-@hookspec  # type: ignore
-def lpci_install_packages() -> list[str]:
+@hookspec
+def lpci_install_packages() -> list[str]:  # type: ignore
     """System packages to be installed."""
 
 
-@hookspec  # type: ignore
-def lpci_install_snaps() -> list[str]:
+@hookspec
+def lpci_install_snaps() -> list[str]:  # type: ignore
     """Snaps to be installed."""
 
 
-@hookspec  # type: ignore
-def lpci_execute_run() -> str:
+@hookspec
+def lpci_execute_run() -> str:  # type: ignore
     """Command to be executed."""
     # Please note: when both a plugin and the configuration file are
     # providing a `run` command, the one from the configuration file will be
     # used
 
 
-@hookspec  # type: ignore
-def lpci_set_environment() -> dict[str, str | None]:
+@hookspec
+def lpci_set_environment() -> dict[str, str | None]:  # type: ignore
     """Environment variables to be set."""
     # Please note: when there is the same environment variable provided by
     # the plugin and the configuration file, the one in the configuration
     # file will be taken into account
 
 
-@hookspec  # type: ignore
-def lpci_execute_before_run() -> str:
+@hookspec
+def lpci_execute_before_run() -> str:  # type: ignore
     """Command to execute prior to the main execution body."""
 
 
-@hookspec  # type: ignore
-def lpci_execute_after_run() -> str:
+@hookspec
+def lpci_execute_after_run() -> str:  # type: ignore
     """Command to execute after the main execution body."""

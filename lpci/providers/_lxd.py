@@ -49,7 +49,7 @@ class _LXDLauncher(Protocol):
         self,
         name: str,
         *,
-        base_configuration: Base,
+        base_configuration: Base[Any],
         image_name: str,
         image_remote: str,
         auto_clean: bool = False,
