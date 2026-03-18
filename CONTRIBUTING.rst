@@ -73,7 +73,16 @@ Update the requirements and regenerate ``requirements.txt``.
   .. code:: bash
 
     $ <modify requirements.in>
-    $ tox -e pip-compile
+    $ tox -e pip-compile -- --generate-hashes --allow-unsafe
+
+The ``--generate-hashes`` flag is passed to ``pip-compile`` to include hashes
+in the ``requirements.txt`` file. This is done to ensure the integrity of the
+packages.
+
+The ``--allow-unsafe`` flag is passed to ``pip-compile`` to pin the versions
+of packages that are `theoretically considered "unsafe" <https://stackoverflow.com/a/58864335/>`_.
+Without this, the environment installation will fail because of ``pip``'s
+requirements.
 
 Build the documentation locally.
 
