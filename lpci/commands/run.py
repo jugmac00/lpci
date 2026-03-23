@@ -364,10 +364,12 @@ def _install_apt_packages(
             sources += "\n" + "\n".join(package_repositories)
             if secrets:
                 # Pydantic URL encodes the template, we need to reverse it
+                # By default, jinja2 sets autoescape to False. Using
+                # autoescape=True mitigates XSS vulnerabilities.
                 sources = urllib.parse.unquote(sources)
-                template = Environment(loader=BaseLoader()).from_string(
-                    sources
-                )
+                template = Environment(
+                    loader=BaseLoader(), autoescape=True
+                ).from_string(sources)
                 sources = template.render(**secrets)
             sources += "\n"
 

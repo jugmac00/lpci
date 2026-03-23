@@ -1,6 +1,7 @@
 pipeline:
     - test
     - build
+    - lint
 
 jobs:
     test:
@@ -8,6 +9,11 @@ jobs:
         architectures: amd64
         packages: [git]
         plugin: tox
+    lint:
+        architectures: amd64
+        packages: [tox, git]
+        run: tox -e lint
+        series: noble
     build:
         series: jammy
         architectures: amd64
