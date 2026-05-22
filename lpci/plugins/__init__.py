@@ -1,6 +1,6 @@
 from typing import Any, Callable, Type, TypeVar
 
-PLUGINS = dict()  #: Collection of builtin plugins
+PLUGINS: dict[str, Type[Any]] = dict()  #: Collection of builtin plugins
 
 
 TypeT = TypeVar("TypeT", bound=Type[Any])
