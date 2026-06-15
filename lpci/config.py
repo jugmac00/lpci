@@ -138,10 +138,14 @@ class PackageSuite(str, Enum):
     This validator is used for PPAs, not for the series in general.
     """
 
+    xenial = "xenial"  # 16.04
     bionic = "bionic"  # 18.04
     focal = "focal"  # 20.04
     jammy = "jammy"  # 22.04
     noble = "noble"  # 24.04
+    plucky = "plucky"  # 25.04
+    questing = "questing"  # 25.10
+    resolute = "resolute"  # 26.04
 
 
 # We use StrictStr to replicate 'strict = True', ensuring Pydantic

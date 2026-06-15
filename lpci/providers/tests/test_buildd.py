@@ -5,7 +5,11 @@ import pytest
 from craft_providers.bases.ubuntu import BuilddBaseAlias
 from testtools import TestCase
 
-from lpci.providers._buildd import LPCIBuilddBaseConfiguration
+from lpci.config import PackageSuite
+from lpci.providers._buildd import (
+    SERIES_TO_BUILDD_IMAGE_ALIAS,
+    LPCIBuilddBaseConfiguration,
+)
 
 
 class TestLPCIBuilddBaseConfiguration(TestCase):
@@ -31,3 +35,11 @@ class TestLPCIBuilddBaseConfiguration(TestCase):
         for k, v in alias_mapping.items():
             self.assertEqual(k, v)
         self.assertEqual(len(BuilddBaseAlias), len(alias_mapping))
+
+    def test_all_buildd_aliases_supported_in_package_suite(self):
+        """Every series in SERIES_TO_BUILDD_IMAGE_ALIAS
+        must be in PackageSuite."""
+        package_suite_values = {suite.value for suite in PackageSuite}
+        for series in SERIES_TO_BUILDD_IMAGE_ALIAS:
+            if series != "devel":
+                self.assertIn(series, package_suite_values)
