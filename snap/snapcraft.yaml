@@ -2,7 +2,7 @@
 # GNU General Public License version 3 (see the file LICENSE).
 
 name: lpci
-base: core22
+base: core26
 summary: Runner for Launchpad CI jobs
 license: GPL-3.0
 description: |
@@ -37,10 +37,9 @@ parts:
       - python3-dev
     stage-packages:
       - libpython3-stdlib
-      - libpython3.10-minimal
-      - libpython3.10-stdlib
-      - python3.10-minimal
-      - python3-distutils
+      - libpython3.14-minimal
+      - libpython3.14-stdlib
+      - python3.14-minimal
       - python3-minimal
       - python3-pkg-resources
       - python3-pip
@@ -50,7 +49,7 @@ parts:
       - python3-dev
     override-build: |
       craftctl default
-      install -D -m 0755 $SNAPCRAFT_PROJECT_DIR/snap/local/sitecustomize.py $SNAPCRAFT_PART_INSTALL/usr/lib/python3.10/sitecustomize.py
+      install -D -m 0755 $SNAPCRAFT_PROJECT_DIR/snap/local/sitecustomize.py $SNAPCRAFT_PART_INSTALL/usr/lib/python3.14/sitecustomize.py
 
   lpci:
     after: [python3]
@@ -72,8 +71,8 @@ parts:
     # so then 'pip install PyYAML' gets cross.
     python-packages: [wheel]
     build-environment:
-      - LDFLAGS: -L/usr/lib/python3.10
-      - CPPFLAGS: -I/usr/include/python3.10
+      - LDFLAGS: -L/usr/lib/python3.14
+      - CPPFLAGS: -I/usr/include/python3.14
     override-pull: |
       # do the usual pull stuff
       craftctl default
@@ -84,7 +83,7 @@ parts:
       usr/lib/git-core: git/git-core
       usr/share/git-core/templates: git/templates
       usr/bin/git: bin/git
-      lib/python3.10/site-packages: lib/
+      lib/python3.14/site-packages: lib/
 
 hooks:
   configure:
