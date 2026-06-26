@@ -2,7 +2,16 @@
 Version history
 ===============
 
-0.2.15 (unreleased)
+0.2.16 (unreleased)
+===================
+
+- Remove redundant `configure` hook that caused segmentation faults on snap
+  refresh/upgrade.
+- Upgrade snap base to `core26`.
+- Add PPA support for Xenial, Plucky, Questing, and Resolute.
+- Add run support for Resolute.
+
+0.2.15 (2026-06-26)
 ===================
 
 - Add pre-commit plugin which runs `pre-commit --all-files`.
