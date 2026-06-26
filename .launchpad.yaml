@@ -5,17 +5,17 @@ pipeline:
 
 jobs:
     test:
-        series: jammy
+        series: resolute
         architectures: amd64
-        packages: [git]
-        plugin: tox
+        packages: [tox, git]
+        run: tox -e py314
     lint:
         architectures: amd64
         packages: [tox, git]
         run: tox -e lint
-        series: noble
+        series: resolute
     build:
-        series: jammy
+        series: resolute
         architectures: amd64
         plugin: pyproject-build
         output:

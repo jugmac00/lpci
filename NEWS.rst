@@ -10,6 +10,8 @@ Version history
 - Upgrade snap base to `core26`.
 - Add PPA support for Xenial, Plucky, Questing, and Resolute.
 - Add run support for Resolute.
+- Add support for Python 3.14.
+- Drop support for Python 3.11.
 
 0.2.15 (2026-06-26)
 ===================
