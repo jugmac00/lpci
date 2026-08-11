@@ -2,7 +2,7 @@
 Version history
 ===============
 
-0.2.16 (unreleased)
+0.2.16 (2026-08-11)
 ===================
 
 - Remove redundant `configure` hook that caused segmentation faults on snap
